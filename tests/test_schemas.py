@@ -17,9 +17,9 @@ from agent_protocol_a2a_agui_kit.schemas import (
 def test_agent_card_and_rpc_validation() -> None:
     skill = AgentSkill(skill_id="route-lookup", name="Route Lookup", description="Query route status")
     card = AgentCard(
-        name="Wayline Concierge",
+        name="RouteOps Concierge",
         description="Real-time operational routing assistant",
-        url="https://wayline.lodeeka.com",
+        url="https://concierge.example.local",
         version="1.0.0",
         skills=(skill,),
     )
@@ -36,7 +36,7 @@ def test_agent_card_and_rpc_validation() -> None:
 
 
 def test_agui_event_and_tool_policy() -> None:
-    ev = AgUiEvent(event_type=AgUiEventType.RUN_STARTED, run_id="run-1", sequence=1, payload={"agent": "wayline"})
+    ev = AgUiEvent(event_type=AgUiEventType.RUN_STARTED, run_id="run-1", sequence=1, payload={"agent": "routeops"})
     assert ev.sequence == 1
     with pytest.raises(ValueError, match="sequence"):
         AgUiEvent(event_type=AgUiEventType.RUN_STARTED, run_id="run-1", sequence=0)

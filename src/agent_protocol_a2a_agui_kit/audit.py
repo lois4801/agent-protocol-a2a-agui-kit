@@ -19,9 +19,9 @@ from .schemas import (
 
 def run_audit() -> dict[str, Any]:
     card = AgentCard(
-        name="Wayline Concierge",
+        name="RouteOps Concierge",
         description="Real-time operational routing concierge",
-        url="https://wayline.lodeeka.com",
+        url="https://concierge.example.local",
         version="1.0.0",
         skills=(AgentSkill(skill_id="route-status", name="Route Status", description="Lookup live route ETA"),),
     )
@@ -53,7 +53,7 @@ def run_audit() -> dict[str, Any]:
 
     policy = allowlist.authorize("escalate_p1", {"ticket_id": "INC-100"})
     gate = HitlApprovalGate()
-    ticket = gate.request_approval(policy.tool_name, {"ticket_id": "INC-100"}, requested_by="wayline-agent")
+    ticket = gate.request_approval(policy.tool_name, {"ticket_id": "INC-100"}, requested_by="routeops-agent")
     pre_approval = gate.is_approved(ticket.ticket_id)
     decided = gate.decide(ticket.ticket_id, approve=True, operator_id="ops-supervisor", reason="Confirmed P1 outage")
     post_approval = gate.is_approved(ticket.ticket_id)

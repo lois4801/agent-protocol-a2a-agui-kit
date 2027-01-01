@@ -19,14 +19,14 @@ from agent_protocol_a2a_agui_kit.schemas import (
 
 def test_a2a_agent_card_and_jsonrpc_lifecycle() -> None:
     card = AgentCard(
-        name="Wayline Concierge",
+        name="RouteOps Concierge",
         description="Real-time operational routing concierge",
-        url="https://wayline.lodeeka.com",
+        url="https://concierge.example.local",
         version="1.0.0",
         skills=(AgentSkill(skill_id="route-status", name="Route Status", description="Check route ETA"),),
     )
     doc = AgentCardRegistry(card).to_well_known_json()
-    assert doc["name"] == "Wayline Concierge"
+    assert doc["name"] == "RouteOps Concierge"
     assert doc["capabilities"]["streaming"] is True
 
     dispatcher = A2ARpcDispatcher()
@@ -47,7 +47,7 @@ def test_a2a_agent_card_and_jsonrpc_lifecycle() -> None:
 
 def test_agui_sse_emitter_roundtrip() -> None:
     emitter = AgUiSseEmitter(run_id="run-99")
-    emitter.emit(AgUiEventType.RUN_STARTED, {"agent": "wayline"})
+    emitter.emit(AgUiEventType.RUN_STARTED, {"agent": "routeops"})
     emitter.emit(AgUiEventType.TEXT_MESSAGE_CONTENT, {"delta": "Route 7 is on time."})
     emitter.emit(AgUiEventType.RUN_FINISHED, {"status": "ok"})
 
@@ -72,7 +72,7 @@ def test_tool_allowlist_and_hitl_approval_gate() -> None:
         allowlist.authorize("delete_database", {})
 
     gate = HitlApprovalGate()
-    ticket = gate.request_approval("escalate_p1", {"ticket_id": "INC-7"}, requested_by="wayline-agent")
+    ticket = gate.request_approval("escalate_p1", {"ticket_id": "INC-7"}, requested_by="routeops-agent")
     assert gate.is_approved(ticket.ticket_id) is False
 
     approved = gate.decide(ticket.ticket_id, approve=True, operator_id="ops-lead-1", reason="Verified P1 SLA breach")
