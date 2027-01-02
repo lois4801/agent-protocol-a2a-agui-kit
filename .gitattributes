@@ -1,0 +1,4 @@
+# Ensure GitHub Linguist indexes all polyglot implementations and SQL schemas
+implementations/** linguist-detectable=true
+implementations/**/*.sql linguist-detectable=true
+*.sql linguist-detectable=true
