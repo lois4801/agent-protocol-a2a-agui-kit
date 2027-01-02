@@ -1,5 +1,4 @@
 // A2A Task Envelope & AG-UI Event Stream Sequencer — TypeScript Reference Implementation (agent-protocol-a2a-agui-kit)
-// TypeScript implementation of the core functions; run index.test.ts to verify behavior.
 
 export interface RankedItem {
   id: string;
